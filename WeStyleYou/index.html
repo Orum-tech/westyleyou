@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Style You | Image Consulting & Personal Styling</title>
+    
+    <!-- Fonts: Playfair Display (Luxury Serif) & Plus Jakarta Sans (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            /* THEME: Modern Luxury - Dusty Rose, Cream & Charcoal */
+            --primary: #2C2426;       /* Deep Charcoal - Sophisticated text */
+            --secondary: #5D5255;     /* Softer Grey for paragraphs */
+            
+            --accent: #C58F98;        /* Muted Dusty Rose - The "Aesthetic" Pink */
+            --accent-light: #ebb0bb;  /* Very faint pink for backgrounds */
+            --accent-dark: #A66E78;   /* Darker rose for hover states */
+            
+            --bg-body: #FFFCFD;       /* Warm White */
+            --white: #f0e1e1;
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            
+            --radius-sm: 8px;
+            --radius-lg: 20px;
+            
+            --shadow-sm: 0 4px 20px rgba(197, 143, 152, 0.1);
+            --shadow-hover: 0 15px 40px rgba(197, 143, 152, 0.2);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--secondary);
+            background-color: var(--bg-body);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: clamp(48px, 6vw, 80px);
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-size: clamp(36px, 4vw, 52px);
+            margin-bottom: 16px;
+        }
+
+        p {
+            font-size: 17px;
+            color: var(--secondary);
+            font-weight: 300;
+        }
+
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        img { max-width: 100%; display: block; object-fit: cover; }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding { padding: 120px 0; }
+        .text-center { text-align: center; }
+        
+        .accent-text { color: var(--accent); font-style: italic; }
+        .uppercase { text-transform: uppercase; letter-spacing: 2px; font-size: 13px; font-weight: 600; color: var(--accent); }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 18px 42px;
+            background-color: var(--primary);
+            color: var(--white);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            border-radius: 50px; /* Pill shape for modern look */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(44, 36, 38, 0.15);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0%; height: 100%;
+            background: var(--accent);
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn:hover {
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(197, 143, 152, 0.4);
+        }
+        
+        .btn:hover::before { width: 100%; }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            padding: 25px 40px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 252, 253, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(197, 143, 152, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+        .logo span { color: var(--accent); }
+
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0; width: 0; height: 1px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .hamburger { display: none; cursor: pointer; color: var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            /* NEW IMAGE: High fashion, confident woman, soft tones */
+            background: url('https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=2073&auto=format&fit=crop') no-repeat center center/cover;
+            z-index: 1;
+            filter: brightness(0.95);
+        }
+
+        /* Cinematic Gradient Overlay */
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(255, 252, 253, 1) 5%, rgba(255, 252, 253, 0.6) 20%, rgba(255, 252, 253, 0) 60%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 20px;
+            margin-top: 100px; /* Slight offset to see face */
+        }
+
+        .hero-tagline {
+            display: inline-block;
+            padding: 8px 24px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50px;
+            margin-bottom: 24px;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--primary);
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(197, 143, 152, 0.3);
+            animation: fadeInDown 1s ease 0.2s backwards;
+        }
+
+        .hero h1 {
+            color: var(--primary);
+            margin-bottom: 24px;
+            /* Text shadow for better readability over image */
+            text-shadow: 0 0 40px rgba(255,255,255,0.8); 
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--primary);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+            background: rgba(255,255,255,0.6); /* Subtle backing for readability */
+            backdrop-filter: blur(2px);
+            padding: 5px 10px;
+            border-radius: 10px;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .hero-btn-wrapper { animation: fadeInUp 1s ease 0.8s backwards; }
+
+        /* --- PERSONAL BRANDING --- */
+        .branding {
+            padding: 60px 0;
+            background: var(--white);
+            border-bottom: 1px solid var(--accent-light);
+        }
+        .branding-flex {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        .branding-img-wrapper {
+            position: relative;
+            width: 80px; height: 80px;
+        }
+        .branding-img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            
+        }
+        .branding-info h3 { font-size: 24px; color: var(--primary); margin: 0; }
+        .branding-info span { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); font-weight: 600; }
+
+        /* --- ABOUT SECTION --- */
+        .about { background: var(--bg-body); position: relative; }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-img-group { position: relative; }
+        
+        .about-main-img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            border-radius: 200px 200px 0 0; /* Arch Shape */
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Decorative Circle */
+        .about-decor {
+            position: absolute;
+            bottom: -20px; right: -20px;
+            width: 150px; height: 150px;
+            background: var(--accent-light);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .about-content .uppercase { margin-bottom: 15px; display: block; }
+        .about-content h2 { margin-bottom: 30px; }
+        .about-content p { margin-bottom: 20px; }
+        
+        .signature {
+            font-family: var(--font-heading);
+            font-size: 32px;
+            color: var(--accent);
+            margin-top: 30px;
+            font-style: italic;
+        }
+
+        /* --- SERVICES --- */
+        .services { background: var(--white); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            background: var(--bg-body);
+            padding: 40px;
+            border-radius: var(--radius-sm);
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: var(--white);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent-light);
+        }
+
+        .service-icon {
+            width: 60px; height: 60px;
+            background: var(--accent-light);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-dark);
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .service-card:hover .service-icon { background: var(--accent); color: var(--white); }
+        
+        .service-card h3 { font-size: 20px; margin-bottom: 15px; }
+        
+        .service-link {
+            margin-top: 20px;
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            border-bottom: 1px solid var(--accent);
+            padding-bottom: 2px;
+        }
+
+        /* --- PROCESS --- */
+        .process { background: var(--bg-body); }
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .step { text-align: center; position: relative; z-index: 1; }
+        
+        .step-num {
+            font-family: var(--font-heading);
+            font-size: 50px;
+            color: var(--accent-light);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+        
+        .step:hover .step-num { color: var(--accent); }
+        
+        .step h4 { font-size: 18px; margin-bottom: 10px; }
+        .step p { font-size: 14px; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--primary);
+            color: #dcdcdc;
+            padding: 80px 0 40px;
+        }
+        
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 32px;
+            color: var(--white);
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 60px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 60px;
+        }
+        
+        .footer h4 { color: var(--accent); font-size: 14px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 25px; }
+        .footer ul li { margin-bottom: 15px; list-style: none; }
+        .footer a { color: #dcdcdc; transition: 0.3s; }
+        .footer a:hover { color: var(--accent); padding-left: 5px; }
+        
+        .footer-bottom {
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* Floating WA */
+        .wa-float {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            width: 60px; height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            transition: transform 0.3s;
+            z-index: 99;
+        }
+        .wa-float:hover { transform: scale(1.1); }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .navbar { padding: 20px; }
+            .nav-links {
+                position: fixed;
+                top: 0; right: -100%;
+                height: 100vh;
+                width: 100%;
+                background: var(--bg-body);
+                flex-direction: column;
+                justify-content: center;
+                transition: 0.5s;
+                z-index: 999;
+            }
+            .nav-links.active { right: 0; }
+            .hamburger { display: block; }
+            
+            .about-grid, .process-steps, .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-main-img { height: 400px; }
+            h1 { font-size: 42px; }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="logo">We Style You<span>.</span></a>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" onclick="closeMenu()">Home</a></li>
+            <li><a href="#about" onclick="closeMenu()">About</a></li>
+            <li><a href="#services" onclick="closeMenu()">Services</a></li>
+            <li><a href="#process" onclick="closeMenu()">Process</a></li>
+            <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+            <div style="position: absolute; top: 30px; right: 30px; cursor: pointer;" onclick="closeMenu()" class="mobile-close">
+                <i data-lucide="x" size="30"></i>
+            </div>
+        </ul>
+        
+        <div class="hamburger" onclick="openMenu()">
+            <i data-lucide="menu" size="28"></i>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <span class="hero-tagline">Confidence • Style • Grace</span>
+            <h1>Style that Speaks <br><span class="accent-text">Before You Do.</span></h1>
+            <p>Empowering you to project authenticity and elegance through the art of personal styling.</p>
+            <div class="hero-btn-wrapper">
+                <a href="https://wa.me/918827573990" class="btn">Start Your Transformation</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PERSONAL BRANDING -->
+    <div class="branding">
+        <div class="container branding-flex">
+            <div class="branding-img-wrapper">
+                <img src="pri.jpeg" alt="Priyanka Basantani" class="branding-img"
+                onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000&auto=format&fit=crop'">
+            </div>
+            <div class="branding-info">
+                <h3>Priyanka Basantani</h3>
+                <span>Founder & Lead Image Consultant</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section class="section-padding about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img-group">
+                    <img src="image/mam/WhatsApp Image 2025-05-23 at 11.41.16 AM.jpeg" alt="Stylist at work" class="about-main-img"
+                    onerror="this.src='stand.jpeg'">
+                    <div class="about-decor"></div>
+                </div>
+                
+                <div class="about-content">
+                    <span class="uppercase">Our Philosophy</span>
+                    <h2>Elegance is an Attitude</h2>
+                    <p>Welcome to <strong>We Style You</strong>. We believe style isn't just about the clothes you wear; it's about the confidence you carry.</p>
+                    <p>Led by Priyanka Basantani, we specialize in helping women and professionals discover their unique visual voice. From color psychology to wardrobe curation, every detail is designed to make you shine.</p>
+                    <p>Our approach is personal, empathetic, and detail-oriented. We don't just dress you; we empower you.</p>
+                    <div class="signature">Priyanka B.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section-padding services" id="services">
+        <div class="container">
+            <div class="text-center">
+                <span class="uppercase">What We Offer</span>
+                <h2>Curated Services</h2>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="heart-handshake" size="28"></i></div>
+                    <h3>Personal Styling</h3>
+                    <p>A deeply personal journey to discover the cuts, fabrics, and styles that celebrate your unique body and personality.</p>
+                    <a href="https://wa.me/918827573990" class="service-link">Learn More</a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="palette" size="28"></i></div>
+                    <h3>Color Analysis</h3>
+                    <p>Discover the colors that make your skin glow. We find your perfect palette for makeup, clothing, and accessories.</p>
+                    <a href="https://wa.me/918827573990" class="service-link">Learn More</a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="briefcase" size="28"></i></div>
+                    <h3>Corporate Grace</h3>
+                    <p>Master the art of professional presence. Workshops on etiquette, power dressing, and non-verbal communication.</p>
+                    <a href="https://wa.me/918827573990" class="service-link">Learn More</a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="gem" size="28"></i></div>
+                    <h3>Wedding Styling</h3>
+                    <p>For your most special day, we curate bridal looks that are timeless, elegant, and uniquely you.</p>
+                    <a href="https://wa.me/918827573990" class="service-link">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section-padding process" id="process">
+        <div class="container">
+            <div class="text-center">
+                <span class="uppercase">The Experience</span>
+                <h2>How It Works</h2>
+            </div>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-num">01</div>
+                    <h4>Connect</h4>
+                    <p>We start with a coffee and a conversation to understand your dreams, lifestyle, and style goals.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">02</div>
+                    <h4>Discover</h4>
+                    <p>We analyze your color palette and body shape to create a blueprint for your new look.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">03</div>
+                    <h4>Transform</h4>
+                    <p>Through personal shopping and wardrobe edits, we bring the vision to life.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">04</div>
+                    <h4>Shine</h4>
+                    <p>Step out with confidence, armed with a digital lookbook and lifelong style skills.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <span class="footer-logo">We Style You.</span>
+                    <p style="color: #bbb; margin-bottom: 20px;">Helping you look as beautiful on the outside as you are on the inside.</p>
+                </div>
+                <div>
+                    <h4>Menu</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#process">The Process</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:priyanka@westyleyou.in">priyanka@westyleyou.in</a></li>
+                        <li><a href="tel:+918827573990">+91 8827573990</a></li>
+                        <li style="color:#888;">Satna, Madhya Pradesh, India</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <span>&copy; 2026 We Style You. All rights reserved.</span>
+                <div style="display: flex; gap: 20px;">
+                    <a href="https://www.instagram.com/westyleyou.by.priyanka/" target="_blank">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/918827573990" class="wa-float" target="_blank">
+        <i data-lucide="message-circle" size="30"></i>
+    </a>
+
+    <script>
+        lucide.createIcons();
+
+        const navLinks = document.getElementById("navLinks");
+        const mobileClose = document.querySelector(".mobile-close");
+
+        function openMenu() {
+            navLinks.classList.add("active");
+            if(window.innerWidth <= 992) mobileClose.style.display = 'block';
+        }
+        function closeMenu() {
+            navLinks.classList.remove("active");
+            mobileClose.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
